@@ -3,66 +3,297 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Webhook Paneli</title>
+<title>MİSİdeLeak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#090d2b;
+    --bg2:#141a4a;
+    --cyan:#4fe3ff;
+    --pink:#ff6fae;
+    --yellow:#ffd86b;
+    --red:#ff2a4d;
+    --text:#e9f4ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Fredoka',sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(900px 500px at 20% 10%, rgba(79,227,255,.14), transparent 60%),
+      radial-gradient(900px 500px at 85% 90%, rgba(255,111,174,.16), transparent 60%),
+      linear-gradient(160deg,var(--bg),var(--bg2));
+    overflow-x:hidden;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  /* tarama çizgileri */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 4px);
+    pointer-events:none;
+    z-index:50;
+  }
+  /* vinyet */
+  body::after{
+    content:"";
+    position:fixed;inset:0;
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+    pointer-events:none;
+    z-index:49;
+  }
+
+  #particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .p{
+    position:absolute;
+    bottom:-40px;
+    font-size:18px;
+    opacity:.0;
+    animation:floatUp linear infinite;
+    filter:drop-shadow(0 0 6px currentColor);
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg);opacity:0}
+    10%{opacity:.8}
+    90%{opacity:.6}
+    100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+  }
+
+  main{
+    position:relative;
+    z-index:2;
+    width:min(92vw,680px);
+    text-align:center;
+    padding:48px 24px;
+  }
+
+  .tag{
+    font-family:'VT323',monospace;
+    font-size:22px;
+    letter-spacing:3px;
+    color:var(--cyan);
+    margin-bottom:10px;
+    text-shadow:0 0 10px rgba(79,227,255,.7);
+  }
+  .tag span{color:var(--pink)}
+
+  /* kartuş */
+  .cart{
+    width:150px;
+    margin:0 auto 18px;
+    animation:bob 3.2s ease-in-out infinite;
+    filter:drop-shadow(0 12px 20px rgba(0,0,0,.5)) drop-shadow(0 0 18px rgba(255,111,174,.45));
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0) rotate(-2deg)}
+    50%{transform:translateY(-12px) rotate(2deg)}
+  }
+
+  /* başlık + glitch */
+  h1{
+    position:relative;
+    font-size:clamp(44px,11vw,92px);
+    font-weight:700;
+    line-height:1.05;
+    color:#fff;
+    text-shadow:
+      0 0 12px rgba(79,227,255,.8),
+      0 0 32px rgba(255,111,174,.5);
+    display:inline-block;
+  }
+  h1::before,h1::after{
+    content:attr(data-text);
+    position:absolute;left:0;top:0;width:100%;
+    overflow:hidden;
+    opacity:0;
+  }
+  h1::before{color:var(--cyan);}
+  h1::after{color:var(--red);}
+  h1.glitch::before{
+    opacity:.9;
+    transform:translate(-4px,0);
+    clip-path:inset(10% 0 55% 0);
+    animation:gl1 .35s steps(2) both;
+  }
+  h1.glitch::after{
+    opacity:.9;
+    transform:translate(4px,0);
+    clip-path:inset(55% 0 8% 0);
+    animation:gl2 .35s steps(2) both;
+  }
+  @keyframes gl1{
+    0%{clip-path:inset(5% 0 70% 0);transform:translate(-6px,0)}
+    50%{clip-path:inset(40% 0 30% 0);transform:translate(5px,0)}
+    100%{clip-path:inset(15% 0 60% 0);transform:translate(-3px,0)}
+  }
+  @keyframes gl2{
+    0%{clip-path:inset(60% 0 5% 0);transform:translate(6px,0)}
+    50%{clip-path:inset(20% 0 50% 0);transform:translate(-5px,0)}
+    100%{clip-path:inset(70% 0 10% 0);transform:translate(3px,0)}
+  }
+
+  .sub{
+    margin-top:14px;
+    font-size:20px;
+    color:#bfe9ff;
+  }
+  .sub b{color:var(--yellow);font-weight:600}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    margin-top:34px;
+    padding:18px 38px;
+    font-family:'Fredoka',sans-serif;
+    font-size:22px;
+    font-weight:700;
+    color:#1a0b24;
+    text-decoration:none;
+    background:linear-gradient(135deg,var(--pink),#ff9ccb);
+    border:3px solid #fff;
+    border-radius:18px;
+    box-shadow:
+      0 6px 0 #c24a82,
+      0 0 28px rgba(255,111,174,.6);
+    transition:transform .12s, box-shadow .12s, filter .12s;
+    position:relative;
+  }
+  .btn:hover{
+    transform:translateY(-3px);
+    filter:brightness(1.08);
+    box-shadow:0 9px 0 #c24a82, 0 0 40px rgba(255,111,174,.85);
+  }
+  .btn:active{
+    transform:translateY(5px);
+    box-shadow:0 1px 0 #c24a82, 0 0 20px rgba(255,111,174,.6);
+  }
+  .btn svg{width:26px;height:26px}
+
+  .meta{
+    margin-top:22px;
+    font-family:'VT323',monospace;
+    font-size:22px;
+    letter-spacing:2px;
+    color:var(--cyan);
+    opacity:.85;
+  }
+  .meta i{font-style:normal;color:var(--pink)}
+
+  footer{
+    margin-top:46px;
+    font-size:14px;
+    color:rgba(233,244,255,.45);
+  }
+
+  /* ara sıra kırmızı kısa bir flaş */
+  .flash{
+    position:fixed;inset:0;
+    background:var(--red);
+    opacity:0;
+    pointer-events:none;
+    z-index:60;
+    mix-blend-mode:screen;
+  }
+  .flash.on{animation:flash .18s steps(2)}
+  @keyframes flash{
+    0%{opacity:.22}
+    50%{opacity:0}
+    100%{opacity:.12}
+  }
+</style>
 </head>
 <body>
-<header>
-  <h1>Webhook <span class="neon">Paneli</span></h1>
-  <button id="kanalBtn" class="ikincil">Kanallar</button>
-</header>
+
+<div id="particles"></div>
+<div class="flash" id="flash"></div>
+
 <main>
-  <section class="yazi">
-    <div class="satir">
-      <label>Kanal <select id="kanal"></select></label>
-      <div class="tur">
-        <button type="button" data-tur="duz" class="on">Düz mesaj</button>
-        <button type="button" data-tur="embed">Embed</button>
-      </div>
-    </div>
-    <div id="embedAlan" class="embed" hidden>
-      <input id="eBaslik" type="text" maxlength="256" placeholder="Başlık">
-      <input id="eUrl" type="url" placeholder="Başlık linki (https://...)">
-      <input id="eYazar" type="text" maxlength="256" placeholder="Yazar adı">
-      <input id="eAlt" type="text" maxlength="2048" placeholder="Alt bilgi">
-      <input id="eResim" type="url" placeholder="Büyük görsel linki">
-      <input id="eKucuk" type="url" placeholder="Küçük görsel linki">
-      <label class="renk">Renk <input id="eRenk" type="color" value="#ff3fd8"></label>
-      <label class="renk"><input id="eZaman" type="checkbox"> Zaman damgası</label>
-      <div id="alanlar" class="tam"></div>
-      <button type="button" id="alanEkle" class="ikincil tam">Alan ekle</button>
-    </div>
-    <div class="gonderSatir">
-      <textarea id="metin" maxlength="1000" placeholder="Mesajını yaz, Enter ile gönder"></textarea>
-      <button id="gonder" type="button">Gönder!</button>
-    </div>
-    <div class="alt">
-      <span id="sayac">0 / 1000</span>
-      <label id="ttsEtiket"><input id="tts" type="checkbox"> Sesli okuma (TTS)</label>
-    </div>
-  </section>
-  <aside>
-    <div class="gbas"><h2>Geçmiş</h2><button id="temizle" class="ikincil">Temizle</button></div>
-    <ul id="liste"></ul>
-  </aside>
+  <div class="tag">&lt; <span>♥</span> KASET YÜKLENDİ <span>♥</span> &gt;</div>
+
+  <!-- Kartuş -->
+  <svg class="cart" viewBox="0 0 160 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6b7cff"/>
+        <stop offset="1" stop-color="#3a46b8"/>
+      </linearGradient>
+    </defs>
+    <path d="M20 10 H140 Q150 10 150 20 V150 L128 178 H32 L10 150 V20 Q10 10 20 10Z" fill="url(#body)" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="28" y="26" width="104" height="82" rx="10" fill="#fff4fa" stroke="#ff6fae" stroke-width="4"/>
+    <text x="80" y="62" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="16" fill="#ff6fae">MİSİde</text>
+    <text x="80" y="84" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#2a2f8f">Leak</text>
+    <path d="M80 100 C70 92 62 96 62 102 C62 108 70 112 80 120 C90 112 98 108 98 102 C98 96 90 92 80 100Z" fill="#ff6fae" transform="translate(0,-6) scale(1)"/>
+    <rect x="40" y="128" width="80" height="26" rx="5" fill="#1c2166" stroke="#fff" stroke-width="2"/>
+    <g fill="#ffd86b">
+      <rect x="48" y="134" width="6" height="14"/><rect x="60" y="134" width="6" height="14"/>
+      <rect x="72" y="134" width="6" height="14"/><rect x="84" y="134" width="6" height="14"/>
+      <rect x="96" y="134" width="6" height="14"/><rect x="108" y="134" width="6" height="14"/>
+    </g>
+  </svg>
+
+  <h1 id="title" data-text="MİSİdeLeak">MİSİdeLeak</h1>
+
+  <p class="sub"><b>MiSide</b> ses dosyaları</p>
+
+  <!-- ⬇⬇⬇ BURAYI DEĞİŞTİR: KULLANICI ve REPO yerine kendi GitHub kullanıcı adın ve repo adın ⬇⬇⬇ -->
+  <a class="btn" id="dl"
+     href="https://github.com/KULLANICI/REPO/releases/latest/download/Turkish_-_Kopya.rar"
+     download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1a0b24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>
+    </svg>
+    İNDİR
+  </a>
+
+  <div class="meta">.RAR <i>♥</i> ~127 MB</div>
+
+  <footer>Hayran yapımı sayfa · MiSide, Aihasto'ya aittir.</footer>
 </main>
 
-<dialog id="dlg">
-  <h2>Kanallar</h2>
-  <p class="not">Webhook adresleri sadece bu tarayıcıda saklanır, koda yazılmaz.</p>
-  <ul id="kanalListe"></ul>
-  <div class="form">
-    <input id="kAd" type="text" maxlength="40" placeholder="Kanal adı">
-    <input id="kUrl" type="text" placeholder="Discord webhook adresi">
-    <button id="kEkle" type="button">Ekle</button>
-  </div>
-  <button id="kapat" type="button" class="ikincil">Kapat</button>
-</dialog>
-<div id="toasts"></div>
-<script src="script.js"></script>
+<script>
+  // Havada süzülen kalp / yıldız parçacıkları
+  const box = document.getElementById('particles');
+  const icons = ['♥','✦','★','♥','✧'];
+  const colors = ['#ff6fae','#4fe3ff','#ffd86b'];
+  for(let i=0;i<26;i++){
+    const el = document.createElement('div');
+    el.className = 'p';
+    el.textContent = icons[Math.floor(Math.random()*icons.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.color = colors[Math.floor(Math.random()*colors.length)];
+    el.style.fontSize = (12 + Math.random()*20) + 'px';
+    el.style.animationDuration = (9 + Math.random()*12) + 's';
+    el.style.animationDelay = (-Math.random()*20) + 's';
+    box.appendChild(el);
+  }
+
+  // Ara sıra glitch + kırmızı flaş
+  const title = document.getElementById('title');
+  const flash = document.getElementById('flash');
+  function doGlitch(){
+    title.classList.add('glitch');
+    flash.classList.add('on');
+    setTimeout(()=>{
+      title.classList.remove('glitch');
+      flash.classList.remove('on');
+    }, 360);
+    setTimeout(doGlitch, 2500 + Math.random()*4500);
+  }
+  setTimeout(doGlitch, 1800);
+
+  // Butona basınca da küçük glitch
+  document.getElementById('dl').addEventListener('click', ()=>{
+    title.classList.add('glitch');
+    setTimeout(()=>title.classList.remove('glitch'), 360);
+  });
+</script>
 </body>
 </html>
