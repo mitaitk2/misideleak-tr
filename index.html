@@ -4,296 +4,147 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MİSİdeLeak</title>
+<meta name="description" content="MiSide ses dosyaları indirme sayfası.">
+<meta name="theme-color" content="#0e1a1b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 3h20a2 2 0 0 1 2 2v18l-5 6H8l-4-5V5a2 2 0 0 1 2-2z' fill='%236fe0cc'/%3E%3Crect x='9' y='7' width='14' height='9' rx='2' fill='%230e1a1b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#090d2b;
-    --bg2:#141a4a;
-    --cyan:#4fe3ff;
-    --pink:#ff6fae;
-    --yellow:#ffd86b;
-    --red:#ff2a4d;
-    --text:#e9f4ff;
+    --bg:#0e1a1b;
+    --surface:#142426;
+    --border:#24393b;
+    --text:#e9f1ee;
+    --muted:#8fa7a3;
+    --accent:#6fe0cc;
+    --accent-hover:#8cf0de;
+    --on-accent:#072321;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
   body{
-    font-family:'Fredoka',sans-serif;
+    font-family:'Nunito',system-ui,sans-serif;
+    background:var(--bg);
     color:var(--text);
-    background:
-      radial-gradient(900px 500px at 20% 10%, rgba(79,227,255,.14), transparent 60%),
-      radial-gradient(900px 500px at 85% 90%, rgba(255,111,174,.16), transparent 60%),
-      linear-gradient(160deg,var(--bg),var(--bg2));
-    overflow-x:hidden;
+    line-height:1.6;
     min-height:100vh;
+  }
+  ::selection{background:var(--accent);color:var(--on-accent)}
+
+  .wrap{
+    width:min(100% - 40px, 620px);
+    margin:0 auto;
+    padding:56px 0 40px;
+  }
+
+  .brand{
+    font-weight:800;
+    font-size:18px;
+    color:var(--accent);
+    letter-spacing:.2px;
+  }
+
+  h1{
+    margin-top:72px;
+    font-size:clamp(30px,6vw,42px);
+    font-weight:800;
+    line-height:1.15;
+  }
+  .lead{
+    margin-top:12px;
+    color:var(--muted);
+    font-size:18px;
+    max-width:46ch;
+  }
+
+  .file{
+    margin-top:36px;
     display:flex;
     align-items:center;
-    justify-content:center;
+    gap:16px;
+    padding:16px 18px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
   }
-
-  /* tarama çizgileri */
-  body::before{
-    content:"";
-    position:fixed;inset:0;
-    background:repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 2px, transparent 2px 4px);
-    pointer-events:none;
-    z-index:50;
+  .file svg{flex:none;width:38px;height:38px}
+  .info{flex:1;min-width:0}
+  .name{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:15px;
+    overflow-wrap:anywhere;
   }
-  /* vinyet */
-  body::after{
-    content:"";
-    position:fixed;inset:0;
-    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
-    pointer-events:none;
-    z-index:49;
+  .detail{
+    margin-top:2px;
+    font-size:14px;
+    color:var(--muted);
   }
-
-  #particles{position:fixed;inset:0;z-index:0;pointer-events:none}
-  .p{
-    position:absolute;
-    bottom:-40px;
-    font-size:18px;
-    opacity:.0;
-    animation:floatUp linear infinite;
-    filter:drop-shadow(0 0 6px currentColor);
-  }
-  @keyframes floatUp{
-    0%{transform:translateY(0) rotate(0deg);opacity:0}
-    10%{opacity:.8}
-    90%{opacity:.6}
-    100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
-  }
-
-  main{
-    position:relative;
-    z-index:2;
-    width:min(92vw,680px);
-    text-align:center;
-    padding:48px 24px;
-  }
-
-  .tag{
-    font-family:'VT323',monospace;
-    font-size:22px;
-    letter-spacing:3px;
-    color:var(--cyan);
-    margin-bottom:10px;
-    text-shadow:0 0 10px rgba(79,227,255,.7);
-  }
-  .tag span{color:var(--pink)}
-
-  /* kartuş */
-  .cart{
-    width:150px;
-    margin:0 auto 18px;
-    animation:bob 3.2s ease-in-out infinite;
-    filter:drop-shadow(0 12px 20px rgba(0,0,0,.5)) drop-shadow(0 0 18px rgba(255,111,174,.45));
-  }
-  @keyframes bob{
-    0%,100%{transform:translateY(0) rotate(-2deg)}
-    50%{transform:translateY(-12px) rotate(2deg)}
-  }
-
-  /* başlık + glitch */
-  h1{
-    position:relative;
-    font-size:clamp(44px,11vw,92px);
-    font-weight:700;
-    line-height:1.05;
-    color:#fff;
-    text-shadow:
-      0 0 12px rgba(79,227,255,.8),
-      0 0 32px rgba(255,111,174,.5);
-    display:inline-block;
-  }
-  h1::before,h1::after{
-    content:attr(data-text);
-    position:absolute;left:0;top:0;width:100%;
-    overflow:hidden;
-    opacity:0;
-  }
-  h1::before{color:var(--cyan);}
-  h1::after{color:var(--red);}
-  h1.glitch::before{
-    opacity:.9;
-    transform:translate(-4px,0);
-    clip-path:inset(10% 0 55% 0);
-    animation:gl1 .35s steps(2) both;
-  }
-  h1.glitch::after{
-    opacity:.9;
-    transform:translate(4px,0);
-    clip-path:inset(55% 0 8% 0);
-    animation:gl2 .35s steps(2) both;
-  }
-  @keyframes gl1{
-    0%{clip-path:inset(5% 0 70% 0);transform:translate(-6px,0)}
-    50%{clip-path:inset(40% 0 30% 0);transform:translate(5px,0)}
-    100%{clip-path:inset(15% 0 60% 0);transform:translate(-3px,0)}
-  }
-  @keyframes gl2{
-    0%{clip-path:inset(60% 0 5% 0);transform:translate(6px,0)}
-    50%{clip-path:inset(20% 0 50% 0);transform:translate(-5px,0)}
-    100%{clip-path:inset(70% 0 10% 0);transform:translate(3px,0)}
-  }
-
-  .sub{
-    margin-top:14px;
-    font-size:20px;
-    color:#bfe9ff;
-  }
-  .sub b{color:var(--yellow);font-weight:600}
 
   .btn{
-    display:inline-flex;
-    align-items:center;
-    gap:12px;
-    margin-top:34px;
-    padding:18px 38px;
-    font-family:'Fredoka',sans-serif;
-    font-size:22px;
-    font-weight:700;
-    color:#1a0b24;
+    flex:none;
+    display:inline-block;
+    padding:10px 22px;
+    background:var(--accent);
+    color:var(--on-accent);
+    font-weight:800;
+    font-size:16px;
     text-decoration:none;
-    background:linear-gradient(135deg,var(--pink),#ff9ccb);
-    border:3px solid #fff;
-    border-radius:18px;
-    box-shadow:
-      0 6px 0 #c24a82,
-      0 0 28px rgba(255,111,174,.6);
-    transition:transform .12s, box-shadow .12s, filter .12s;
-    position:relative;
+    border-radius:8px;
+    transition:background .15s;
   }
-  .btn:hover{
-    transform:translateY(-3px);
-    filter:brightness(1.08);
-    box-shadow:0 9px 0 #c24a82, 0 0 40px rgba(255,111,174,.85);
-  }
-  .btn:active{
-    transform:translateY(5px);
-    box-shadow:0 1px 0 #c24a82, 0 0 20px rgba(255,111,174,.6);
-  }
-  .btn svg{width:26px;height:26px}
+  .btn:hover{background:var(--accent-hover)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 
-  .meta{
-    margin-top:22px;
-    font-family:'VT323',monospace;
-    font-size:22px;
-    letter-spacing:2px;
-    color:var(--cyan);
-    opacity:.85;
+  .note{
+    margin-top:14px;
+    font-size:14px;
+    color:var(--muted);
   }
-  .meta i{font-style:normal;color:var(--pink)}
 
   footer{
-    margin-top:46px;
-    font-size:14px;
-    color:rgba(233,244,255,.45);
+    margin-top:96px;
+    padding-top:18px;
+    border-top:1px solid var(--border);
+    font-size:13px;
+    color:var(--muted);
   }
 
-  /* ara sıra kırmızı kısa bir flaş */
-  .flash{
-    position:fixed;inset:0;
-    background:var(--red);
-    opacity:0;
-    pointer-events:none;
-    z-index:60;
-    mix-blend-mode:screen;
-  }
-  .flash.on{animation:flash .18s steps(2)}
-  @keyframes flash{
-    0%{opacity:.22}
-    50%{opacity:0}
-    100%{opacity:.12}
+  @media (max-width:480px){
+    h1{margin-top:48px}
+    .file{flex-wrap:wrap}
+    .btn{width:100%;text-align:center}
   }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<div id="particles"></div>
-<div class="flash" id="flash"></div>
+  <div class="brand">MİSİdeLeak</div>
 
-<main>
-  <div class="tag">&lt; <span>♥</span> KASET YÜKLENDİ <span>♥</span> &gt;</div>
+  <h1>MiSide ses dosyaları</h1>
+  <p class="lead">Hepsi tek bir RAR dosyasında. Butona basınca indirme başlar.</p>
 
-  <!-- Kartuş -->
-  <svg class="cart" viewBox="0 0 160 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#6b7cff"/>
-        <stop offset="1" stop-color="#3a46b8"/>
-      </linearGradient>
-    </defs>
-    <path d="M20 10 H140 Q150 10 150 20 V150 L128 178 H32 L10 150 V20 Q10 10 20 10Z" fill="url(#body)" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
-    <rect x="28" y="26" width="104" height="82" rx="10" fill="#fff4fa" stroke="#ff6fae" stroke-width="4"/>
-    <text x="80" y="62" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="16" fill="#ff6fae">MİSİde</text>
-    <text x="80" y="84" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#2a2f8f">Leak</text>
-    <path d="M80 100 C70 92 62 96 62 102 C62 108 70 112 80 120 C90 112 98 108 98 102 C98 96 90 92 80 100Z" fill="#ff6fae" transform="translate(0,-6) scale(1)"/>
-    <rect x="40" y="128" width="80" height="26" rx="5" fill="#1c2166" stroke="#fff" stroke-width="2"/>
-    <g fill="#ffd86b">
-      <rect x="48" y="134" width="6" height="14"/><rect x="60" y="134" width="6" height="14"/>
-      <rect x="72" y="134" width="6" height="14"/><rect x="84" y="134" width="6" height="14"/>
-      <rect x="96" y="134" width="6" height="14"/><rect x="108" y="134" width="6" height="14"/>
-    </g>
-  </svg>
-
-  <h1 id="title" data-text="MİSİdeLeak">MİSİdeLeak</h1>
-
-  <p class="sub"><b>MiSide</b> ses dosyaları</p>
-
-  <!-- ⬇⬇⬇ BURAYI DEĞİŞTİR: KULLANICI ve REPO yerine kendi GitHub kullanıcı adın ve repo adın ⬇⬇⬇ -->
-  <a class="btn" id="dl"
-     href="https://github.com/KULLANICI/REPO/releases/latest/download/Turkish_-_Kopya.rar"
-     download>
-    <svg viewBox="0 0 24 24" fill="none" stroke="#1a0b24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>
+  <div class="file">
+    <svg viewBox="0 0 38 38" aria-hidden="true">
+      <path d="M7 3h24a2 2 0 0 1 2 2v21l-6 8H10l-5-6V5a2 2 0 0 1 2-2z" fill="#6fe0cc"/>
+      <rect x="10" y="8" width="18" height="12" rx="2" fill="#0e1a1b"/>
+      <rect x="12" y="28" width="14" height="3" fill="#0e1a1b" opacity=".35"/>
     </svg>
-    İNDİR
-  </a>
 
-  <div class="meta">.RAR <i>♥</i> ~127 MB</div>
+    <div class="info">
+      <div class="name">Turkish_-_Kopya.rar</div>
+      <div class="detail">RAR arşivi · 127 MB</div>
+    </div>
 
-  <footer>Hayran yapımı sayfa · MiSide, Aihasto'ya aittir.</footer>
-</main>
+    <!-- KULLANICI ve REPO yerine kendi GitHub kullanıcı adını ve repo adını yaz -->
+    <a class="btn" href="https://github.com/KULLANICI/REPO/releases/latest/download/Turkish_-_Kopya.rar" download>İndir</a>
+  </div>
 
-<script>
-  // Havada süzülen kalp / yıldız parçacıkları
-  const box = document.getElementById('particles');
-  const icons = ['♥','✦','★','♥','✧'];
-  const colors = ['#ff6fae','#4fe3ff','#ffd86b'];
-  for(let i=0;i<26;i++){
-    const el = document.createElement('div');
-    el.className = 'p';
-    el.textContent = icons[Math.floor(Math.random()*icons.length)];
-    el.style.left = Math.random()*100 + 'vw';
-    el.style.color = colors[Math.floor(Math.random()*colors.length)];
-    el.style.fontSize = (12 + Math.random()*20) + 'px';
-    el.style.animationDuration = (9 + Math.random()*12) + 's';
-    el.style.animationDelay = (-Math.random()*20) + 's';
-    box.appendChild(el);
-  }
+  <p class="note">Açmak için WinRAR veya 7-Zip gerekir.</p>
 
-  // Ara sıra glitch + kırmızı flaş
-  const title = document.getElementById('title');
-  const flash = document.getElementById('flash');
-  function doGlitch(){
-    title.classList.add('glitch');
-    flash.classList.add('on');
-    setTimeout(()=>{
-      title.classList.remove('glitch');
-      flash.classList.remove('on');
-    }, 360);
-    setTimeout(doGlitch, 2500 + Math.random()*4500);
-  }
-  setTimeout(doGlitch, 1800);
+  <footer>Hayran sayfasıdır. MiSide, Aihasto'ya aittir.</footer>
 
-  // Butona basınca da küçük glitch
-  document.getElementById('dl').addEventListener('click', ()=>{
-    title.classList.add('glitch');
-    setTimeout(()=>title.classList.remove('glitch'), 360);
-  });
-</script>
+</div>
 </body>
 </html>
