@@ -8,9 +8,9 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>@projectcode | Bio</title>
+    <title>Giriş Yap | ProjectCode</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
 
@@ -24,17 +24,19 @@
 
             font-family: 'Inter', sans-serif;
 
-            user-select: none;
-
         }
 
 
 
         body {
 
-            background-color: #050507;
+            background-color: #0b0e14;
 
-            color: #ffffff;
+            background-image: 
+
+                radial-gradient(at 0% 0%, rgba(88, 101, 242, 0.15) 0px, transparent 50%),
+
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.1) 0px, transparent 50%);
 
             min-height: 100vh;
 
@@ -44,7 +46,99 @@
 
             justify-content: center;
 
-            overflow: hidden;
+            color: #f3f4f6;
+
+            padding: 20px;
+
+        }
+
+
+
+        .login-box {
+
+            background: rgba(17, 24, 39, 0.8);
+
+            backdrop-filter: blur(12px);
+
+            -webkit-backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 16px;
+
+            width: 100%;
+
+            max-width: 410px;
+
+            padding: 36px 32px;
+
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+
+        }
+
+
+
+        .header {
+
+            text-align: center;
+
+            margin-bottom: 28px;
+
+        }
+
+
+
+        .header h2 {
+
+            font-size: 24px;
+
+            font-weight: 700;
+
+            letter-spacing: -0.5px;
+
+            color: #ffffff;
+
+            margin-bottom: 6px;
+
+        }
+
+
+
+        .header p {
+
+            font-size: 14px;
+
+            color: #9ca3af;
+
+        }
+
+
+
+        .input-group {
+
+            margin-bottom: 18px;
+
+        }
+
+
+
+        .input-group label {
+
+            display: block;
+
+            font-size: 13px;
+
+            font-weight: 500;
+
+            color: #d1d5db;
+
+            margin-bottom: 8px;
+
+        }
+
+
+
+        .input-wrapper {
 
             position: relative;
 
@@ -52,149 +146,163 @@
 
 
 
-        /* Arka Plan Görseli / Efektleri */
+        .input-wrapper input {
 
-        .bg-layer {
+            width: 100%;
 
-            position: fixed;
+            background: #1f2937;
 
-            inset: 0;
+            border: 1px solid #374151;
 
-            background: 
+            border-radius: 10px;
 
-                radial-gradient(circle at 50% 20%, rgba(139, 92, 246, 0.18), transparent 55%),
+            padding: 12px 14px;
 
-                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.14), transparent 50%),
+            color: #fff;
 
-                url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            font-size: 14px;
 
-            filter: brightness(0.32) contrast(1.1);
+            transition: all 0.2s ease;
 
-            z-index: 0;
-
-            transform: scale(1.03);
+            outline: none;
 
         }
 
 
 
-        .noise {
+        .input-wrapper input:focus {
 
-            position: fixed;
+            border-color: #5865F2;
 
-            inset: 0;
+            box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.2);
 
-            background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
-
-            background-size: 24px 24px;
-
-            z-index: 1;
-
-            pointer-events: none;
+            background: #111827;
 
         }
 
 
 
-        /* Giriş Perdesi (Click to Enter) */
+        .toggle-pass {
 
-        #enter-screen {
+            position: absolute;
 
-            position: fixed;
+            right: 12px;
 
-            inset: 0;
+            top: 50%;
 
-            background: rgba(5, 5, 7, 0.96);
+            transform: translateY(-50%);
 
-            backdrop-filter: blur(16px);
+            background: none;
 
-            -webkit-backdrop-filter: blur(16px);
+            border: none;
 
-            z-index: 999;
-
-            display: flex;
-
-            flex-direction: column;
-
-            align-items: center;
-
-            justify-content: center;
+            color: #9ca3af;
 
             cursor: pointer;
 
-            transition: opacity 0.6s ease, visibility 0.6s ease;
+            font-size: 12px;
+
+            font-weight: 500;
 
         }
 
 
 
-        #enter-screen.hidden {
+        .toggle-pass:hover {
 
-            opacity: 0;
-
-            visibility: hidden;
-
-            pointer-events: none;
+            color: #fff;
 
         }
 
 
 
-        .enter-text {
-
-            font-family: 'JetBrains Mono', monospace;
-
-            font-size: 16px;
-
-            letter-spacing: 2px;
-
-            color: #e2e8f0;
-
-            text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
-
-            animation: pulseText 1.8s infinite ease-in-out;
-
-        }
-
-
-
-        @keyframes pulseText {
-
-            0%, 100% { opacity: 0.45; transform: scale(0.98); }
-
-            50% { opacity: 1; transform: scale(1.02); }
-
-        }
-
-
-
-        /* Üst Sol Ses Kontrolü */
-
-        .audio-control {
-
-            position: fixed;
-
-            top: 20px;
-
-            left: 20px;
-
-            z-index: 10;
-
-            background: rgba(15, 15, 20, 0.65);
-
-            backdrop-filter: blur(12px);
-
-            border: 1px solid rgba(255, 255, 255, 0.08);
-
-            border-radius: 12px;
-
-            padding: 10px 14px;
+        .options {
 
             display: flex;
 
             align-items: center;
 
-            gap: 10px;
+            justify-content: space-between;
+
+            margin-bottom: 24px;
+
+            font-size: 13px;
+
+        }
+
+
+
+        .remember {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: #9ca3af;
+
+            cursor: pointer;
+
+        }
+
+
+
+        .remember input {
+
+            accent-color: #5865F2;
+
+            width: 15px;
+
+            height: 15px;
+
+            cursor: pointer;
+
+        }
+
+
+
+        .forgot {
+
+            color: #5865F2;
+
+            text-decoration: none;
+
+            font-weight: 500;
+
+            transition: color 0.2s;
+
+        }
+
+
+
+        .forgot:hover {
+
+            color: #7983f5;
+
+            text-decoration: underline;
+
+        }
+
+
+
+        .btn-submit {
+
+            width: 100%;
+
+            background: #5865F2;
+
+            color: #fff;
+
+            border: none;
+
+            border-radius: 10px;
+
+            padding: 13px;
+
+            font-size: 15px;
+
+            font-weight: 600;
 
             cursor: pointer;
 
@@ -204,411 +312,7 @@
 
 
 
-        .audio-control:hover {
-
-            border-color: rgba(255, 255, 255, 0.25);
-
-            background: rgba(25, 25, 34, 0.8);
-
-        }
-
-
-
-        .audio-control input[type="range"] {
-
-            width: 70px;
-
-            accent-color: #a855f7;
-
-            cursor: pointer;
-
-            height: 4px;
-
-        }
-
-
-
-        /* Ana Profil Kartı */
-
-        .container {
-
-            position: relative;
-
-            z-index: 5;
-
-            width: 100%;
-
-            max-width: 480px;
-
-            padding: 20px;
-
-            opacity: 0;
-
-            transform: translateY(18px);
-
-            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-
-        }
-
-
-
-        .container.visible {
-
-            opacity: 1;
-
-            transform: translateY(0);
-
-        }
-
-
-
-        .profile-card {
-
-            background: rgba(12, 12, 16, 0.65);
-
-            backdrop-filter: blur(20px);
-
-            -webkit-backdrop-filter: blur(20px);
-
-            border: 1px solid rgba(255, 255, 255, 0.08);
-
-            border-radius: 24px;
-
-            padding: 36px 28px 24px;
-
-            text-align: center;
-
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8),
-
-                        0 0 40px rgba(168, 85, 247, 0.08);
-
-        }
-
-
-
-        /* Avatar */
-
-        .avatar-wrap {
-
-            position: relative;
-
-            width: 104px;
-
-            height: 104px;
-
-            margin: 0 auto 16px;
-
-        }
-
-
-
-        .avatar-wrap img {
-
-            width: 100%;
-
-            height: 100%;
-
-            border-radius: 50%;
-
-            object-fit: cover;
-
-            border: 2px solid rgba(255, 255, 255, 0.15);
-
-            box-shadow: 0 0 25px rgba(168, 85, 247, 0.35);
-
-        }
-
-
-
-        .status-dot {
-
-            position: absolute;
-
-            bottom: 4px;
-
-            right: 4px;
-
-            width: 20px;
-
-            height: 20px;
-
-            background: #23a55a;
-
-            border: 4px solid #0e0e12;
-
-            border-radius: 50%;
-
-            box-shadow: 0 0 10px rgba(35, 165, 90, 0.7);
-
-        }
-
-
-
-        /* İsim & Rozetler */
-
-        .username {
-
-            font-size: 26px;
-
-            font-weight: 700;
-
-            letter-spacing: -0.5px;
-
-            color: #fff;
-
-            text-shadow: 0 0 18px rgba(255, 255, 255, 0.45);
-
-            margin-bottom: 8px;
-
-        }
-
-
-
-        .badges {
-
-            display: inline-flex;
-
-            align-items: center;
-
-            gap: 8px;
-
-            background: rgba(255, 255, 255, 0.04);
-
-            border: 1px solid rgba(255, 255, 255, 0.07);
-
-            padding: 6px 12px;
-
-            border-radius: 99px;
-
-            margin-bottom: 14px;
-
-        }
-
-
-
-        .badge {
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            color: #c084fc;
-
-            position: relative;
-
-            cursor: default;
-
-        }
-
-
-
-        .badge:hover::after {
-
-            content: attr(data-tip);
-
-            position: absolute;
-
-            bottom: 135%;
-
-            background: #18181b;
-
-            color: #fff;
-
-            font-size: 11px;
-
-            padding: 4px 8px;
-
-            border-radius: 6px;
-
-            white-space: nowrap;
-
-            border: 1px solid rgba(255, 255, 255, 0.1);
-
-        }
-
-
-
-        /* Typewriter Biyografi */
-
-        .bio-text {
-
-            font-family: 'JetBrains Mono', monospace;
-
-            font-size: 13px;
-
-            color: #a1a1aa;
-
-            min-height: 20px;
-
-            margin-bottom: 22px;
-
-        }
-
-
-
-        .cursor {
-
-            display: inline-block;
-
-            width: 2px;
-
-            height: 14px;
-
-            background: #a855f7;
-
-            margin-left: 3px;
-
-            vertical-align: middle;
-
-            animation: blink 0.8s infinite;
-
-        }
-
-
-
-        @keyframes blink {
-
-            0%, 100% { opacity: 1; }
-
-            50% { opacity: 0; }
-
-        }
-
-
-
-        /* Discord Mini Kart */
-
-        .discord-box {
-
-            background: rgba(255, 255, 255, 0.03);
-
-            border: 1px solid rgba(255, 255, 255, 0.07);
-
-            border-radius: 14px;
-
-            padding: 12px 14px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: space-between;
-
-            margin-bottom: 22px;
-
-            text-align: left;
-
-            transition: border-color 0.2s;
-
-        }
-
-
-
-        .discord-box:hover {
-
-            border-color: rgba(88, 101, 242, 0.4);
-
-        }
-
-
-
-        .dc-left {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 12px;
-
-        }
-
-
-
-        .dc-left img {
-
-            width: 42px;
-
-            height: 42px;
-
-            border-radius: 50%;
-
-        }
-
-
-
-        .dc-info h4 {
-
-            font-size: 14px;
-
-            font-weight: 600;
-
-            color: #f4f4f5;
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 6px;
-
-        }
-
-
-
-        .dc-tag {
-
-            font-size: 10px;
-
-            background: rgba(88, 101, 242, 0.2);
-
-            color: #818cf8;
-
-            padding: 2px 6px;
-
-            border-radius: 4px;
-
-            font-weight: 600;
-
-        }
-
-
-
-        .dc-info p {
-
-            font-size: 12px;
-
-            color: #71717a;
-
-            margin-top: 2px;
-
-        }
-
-
-
-        .dc-join {
-
-            background: #5865F2;
-
-            color: #fff;
-
-            text-decoration: none;
-
-            font-size: 12px;
-
-            font-weight: 600;
-
-            padding: 8px 14px;
-
-            border-radius: 8px;
-
-            transition: background 0.2s, transform 0.2s;
-
-        }
-
-
-
-        .dc-join:hover {
+        .btn-submit:hover {
 
             background: #4752c4;
 
@@ -618,97 +322,143 @@
 
 
 
-        /* Sosyal Medya İkonları */
+        .btn-submit:active {
 
-        .socials {
-
-            display: flex;
-
-            justify-content: center;
-
-            gap: 14px;
-
-            margin-bottom: 24px;
+            transform: translateY(0);
 
         }
 
 
 
-        .social-btn {
-
-            width: 44px;
-
-            height: 44px;
-
-            border-radius: 12px;
-
-            background: rgba(255, 255, 255, 0.04);
-
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .divider {
 
             display: flex;
 
             align-items: center;
 
-            justify-content: center;
+            text-align: center;
 
-            color: #e4e4e7;
+            margin: 22px 0;
 
-            text-decoration: none;
+            color: #6b7280;
 
-            transition: all 0.25s ease;
+            font-size: 12px;
 
         }
 
 
 
-        .social-btn:hover {
+        .divider::before,
 
-            transform: translateY(-3px);
+        .divider::after {
 
-            background: rgba(168, 85, 247, 0.15);
+            content: '';
 
-            border-color: rgba(168, 85, 247, 0.5);
+            flex: 1;
+
+            border-bottom: 1px solid #374151;
+
+        }
+
+
+
+        .divider span {
+
+            padding: 0 10px;
+
+        }
+
+
+
+        .btn-discord {
+
+            width: 100%;
+
+            background: #2b2d31;
+
+            border: 1px solid #3f4147;
 
             color: #fff;
 
-            box-shadow: 0 8px 20px rgba(168, 85, 247, 0.25);
+            border-radius: 10px;
 
-        }
+            padding: 11px;
 
+            font-size: 14px;
 
+            font-weight: 500;
 
-        /* Alt Bilgi & Görüntülenme */
-
-        .card-footer {
+            cursor: pointer;
 
             display: flex;
 
             align-items: center;
 
-            justify-content: space-between;
+            justify-content: center;
+
+            gap: 10px;
+
+            transition: all 0.2s;
+
+        }
+
+
+
+        .btn-discord:hover {
+
+            background: #35373c;
+
+        }
+
+
+
+        .register-text {
+
+            text-align: center;
+
+            margin-top: 22px;
+
+            font-size: 13px;
+
+            color: #9ca3af;
+
+        }
+
+
+
+        .register-text a {
+
+            color: #fff;
+
+            font-weight: 600;
+
+            text-decoration: none;
+
+        }
+
+
+
+        .register-text a:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+
+        .credit {
+
+            margin-top: 28px;
 
             padding-top: 16px;
 
             border-top: 1px solid rgba(255, 255, 255, 0.06);
 
-            font-size: 11.5px;
+            text-align: center;
 
-            color: #71717a;
+            font-size: 12px;
 
-        }
-
-
-
-        .views {
-
-            display: flex;
-
-            align-items: center;
-
-            gap: 6px;
-
-            font-family: 'JetBrains Mono', monospace;
+            color: #6b7280;
 
         }
 
@@ -716,7 +466,7 @@
 
         .credit a {
 
-            color: #a855f7;
+            color: #5865F2;
 
             text-decoration: none;
 
@@ -732,6 +482,48 @@
 
         }
 
+
+
+        .alert {
+
+            display: none;
+
+            padding: 10px 12px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            margin-bottom: 16px;
+
+            text-align: center;
+
+        }
+
+
+
+        .alert.error {
+
+            background: rgba(239, 68, 68, 0.15);
+
+            border: 1px solid rgba(239, 68, 68, 0.3);
+
+            color: #fca5a5;
+
+        }
+
+
+
+        .alert.success {
+
+            background: rgba(16, 185, 129, 0.15);
+
+            border: 1px solid rgba(16, 185, 129, 0.3);
+
+            color: #6ee7b7;
+
+        }
+
     </style>
 
 </head>
@@ -740,107 +532,31 @@
 
 
 
-    <!-- Giriş Ekranı -->
+    <div class="login-box">
 
-    <div id="enter-screen">
+        <div class="header">
 
-        <div class="enter-text">[ girmek için tıkla ]</div>
+            <h2>Tekrar Hoş Geldin</h2>
 
-    </div>
+            <p>Devam etmek için hesabına giriş yap</p>
 
-
-
-    <!-- Arka Plan -->
-
-    <div class="bg-layer"></div>
-
-    <div class="noise"></div>
+        </div>
 
 
 
-    <!-- Arka Plan Müziği (İstediğin mp3 linkini src içine koyabilirsin) -->
-
-    <audio id="bgMusic" loop>
-
-        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
-
-    </audio>
+        <div id="alertBox" class="alert"></div>
 
 
 
-    <!-- Sol Üst Ses Kontrolü -->
+        <form id="loginForm">
 
-    <div class="audio-control">
+            <div class="input-group">
 
-        <svg id="muteIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" stroke-width="2">
+                <label for="username">Kullanıcı Adı veya E-posta</label>
 
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <div class="input-wrapper">
 
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-
-        </svg>
-
-        <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.35">
-
-    </div>
-
-
-
-    <!-- Ana İçerik -->
-
-    <div class="container" id="mainContainer">
-
-        <div class="profile-card">
-
-            <div class="avatar-wrap">
-
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=300&auto=format&fit=crop" alt="Avatar">
-
-                <div class="status-dot" title="Çevrimiçi"></div>
-
-            </div>
-
-
-
-            <h1 class="username">ProjectCode</h1>
-
-
-
-            <!-- Rozetler -->
-
-            <div class="badges">
-
-                <div class="badge" data-tip="Geliştirici">
-
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-
-                        <polyline points="16 18 22 12 16 6"></polyline>
-
-                        <polyline points="8 6 2 12 8 18"></polyline>
-
-                    </svg>
-
-                </div>
-
-                <div class="badge" data-tip="Doğrulanmış Üye">
-
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
-
-                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-
-                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
-
-                    </svg>
-
-                </div>
-
-                <div class="badge" data-tip="Early Supporter">
-
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2">
-
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-
-                    </svg>
+                    <input type="text" id="username" placeholder="ornek@mail.com" required autocomplete="off">
 
                 </div>
 
@@ -848,127 +564,73 @@
 
 
 
-            <!-- Daktilo Yazı -->
+            <div class="input-group">
 
-            <div class="bio-text">
+                <label for="password">Şifre</label>
 
-                <span id="typewriter"></span><span class="cursor"></span>
+                <div class="input-wrapper">
 
-            </div>
+                    <input type="password" id="password" placeholder="••••••••" required>
 
-
-
-            <!-- Discord Kartı -->
-
-            <div class="discord-box">
-
-                <div class="dc-left">
-
-                    <img src="https://images.unsplash.com/photo-1614680376593-902f74cf0d41?q=80&w=150&auto=format&fit=crop" alt="Discord">
-
-                    <div class="dc-info">
-
-                        <h4>projectcode <span class="dc-tag">DEV</span></h4>
-
-                        <p>Visual Studio Code - Çalışıyor</p>
-
-                    </div>
-
-                </div>
-
-                <a href="https://discord.gg/projectcode" target="_blank" class="dc-join">Katıl</a>
-
-            </div>
-
-
-
-            <!-- Sosyal Medya Linkleri -->
-
-            <div class="socials">
-
-                <!-- Discord -->
-
-                <a href="https://discord.gg/projectcode" target="_blank" class="social-btn" title="Discord">
-
-                    <svg width="20" height="20" viewBox="0 0 127.14 96.36" fill="currentColor">
-
-                        <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
-
-                    </svg>
-
-                </a>
-
-                <!-- GitHub -->
-
-                <a href="#" target="_blank" class="social-btn" title="GitHub">
-
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-
-                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-
-                    </svg>
-
-                </a>
-
-                <!-- Instagram -->
-
-                <a href="#" target="_blank" class="social-btn" title="Instagram">
-
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-
-                    </svg>
-
-                </a>
-
-                <!-- YouTube -->
-
-                <a href="#" target="_blank" class="social-btn" title="YouTube">
-
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-
-                        <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
-
-                        <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-
-                    </svg>
-
-                </a>
-
-            </div>
-
-
-
-            <!-- Alt Bilgi -->
-
-            <div class="card-footer">
-
-                <div class="views">
-
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-
-                        <circle cx="12" cy="12" r="3"></circle>
-
-                    </svg>
-
-                    <span id="viewCount">1,428</span>
-
-                </div>
-
-                <div class="credit">
-
-                    <a href="https://discord.gg/projectcode" target="_blank">discord.gg/projectcode</a> tarafından yapıldı
+                    <button type="button" class="toggle-pass" id="togglePass">Göster</button>
 
                 </div>
 
             </div>
+
+
+
+            <div class="options">
+
+                <label class="remember">
+
+                    <input type="checkbox" id="remember">
+
+                    <span>Beni hatırla</span>
+
+                </label>
+
+                <a href="#" class="forgot">Şifremi unuttum</a>
+
+            </div>
+
+
+
+            <button type="submit" class="btn-submit">Giriş Yap</button>
+
+        </form>
+
+
+
+        <div class="divider"><span>veya</span></div>
+
+
+
+        <button type="button" class="btn-discord" onclick="discordLogin()">
+
+            <svg width="20" height="20" viewBox="0 0 127.14 96.36" fill="#5865F2">
+
+                <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+
+            </svg>
+
+            Discord ile Giriş Yap
+
+        </button>
+
+
+
+        <div class="register-text">
+
+            Hesabın yok mu? <a href="#">Kayıt Ol</a>
+
+        </div>
+
+
+
+        <div class="credit">
+
+            <a href="https://discord.gg/projectcode" target="_blank">discord.gg/projectcode</a> tarafından yapıldı
 
         </div>
 
@@ -978,139 +640,91 @@
 
     <script>
 
-        const enterScreen = document.getElementById('enter-screen');
+        const passInput = document.getElementById('password');
 
-        const mainContainer = document.getElementById('mainContainer');
+        const toggleBtn = document.getElementById('togglePass');
 
-        const bgMusic = document.getElementById('bgMusic');
+        const loginForm = document.getElementById('loginForm');
 
-        const volumeSlider = document.getElementById('volumeSlider');
-
-        const muteIcon = document.getElementById('muteIcon');
+        const alertBox = document.getElementById('alertBox');
 
 
 
-        bgMusic.volume = volumeSlider.value;
+        toggleBtn.addEventListener('click', () => {
 
+            if (passInput.type === 'password') {
 
+                passInput.type = 'text';
 
-        // Giriş Perdesi Tıklaması
-
-        enterScreen.addEventListener('click', () => {
-
-            enterScreen.classList.add('hidden');
-
-            mainContainer.classList.add('visible');
-
-            bgMusic.play().catch(() => {});
-
-        });
-
-
-
-        // Ses Ayarı
-
-        volumeSlider.addEventListener('input', (e) => {
-
-            bgMusic.volume = e.target.value;
-
-            bgMusic.muted = e.target.value == 0;
-
-        });
-
-
-
-        muteIcon.addEventListener('click', () => {
-
-            bgMusic.muted = !bgMusic.muted;
-
-            volumeSlider.value = bgMusic.muted ? 0 : 0.35;
-
-        });
-
-
-
-        // Daktilo (Typewriter) Efekti
-
-        const phrases = [
-
-            "Full-Stack Developer & Designer",
-
-            "discord.gg/projectcode topluluğu",
-
-            "Modern web arayüzleri ve bot sistemleri"
-
-        ];
-
-        let pIdx = 0;
-
-        let cIdx = 0;
-
-        let isDeleting = false;
-
-        const typeEl = document.getElementById('typewriter');
-
-
-
-        function typeLoop() {
-
-            const current = phrases[pIdx];
-
-            if (isDeleting) {
-
-                typeEl.textContent = current.substring(0, cIdx - 1);
-
-                cIdx--;
+                toggleBtn.textContent = 'Gizle';
 
             } else {
 
-                typeEl.textContent = current.substring(0, cIdx + 1);
+                passInput.type = 'password';
 
-                cIdx++;
-
-            }
-
-
-
-            let speed = isDeleting ? 40 : 80;
-
-
-
-            if (!isDeleting && cIdx === current.length) {
-
-                speed = 1800;
-
-                isDeleting = true;
-
-            } else if (isDeleting && cIdx === 0) {
-
-                isDeleting = false;
-
-                pIdx = (pIdx + 1) % phrases.length;
-
-                speed = 400;
+                toggleBtn.textContent = 'Göster';
 
             }
 
+        });
 
 
-            setTimeout(typeLoop, speed);
+
+        function showAlert(msg, type) {
+
+            alertBox.textContent = msg;
+
+            alertBox.className = 'alert ' + type;
+
+            alertBox.style.display = 'block';
 
         }
 
-        typeLoop();
+
+
+        loginForm.addEventListener('submit', (e) => {
+
+            e.preventDefault();
+
+            const user = document.getElementById('username').value.trim();
+
+            const pass = passInput.value.trim();
 
 
 
-        // Basit Görüntülenme Sayacı (Tarayıcı hafızalı)
+            if (user.length < 3 || pass.length < 4) {
 
-        let views = localStorage.getItem('pc_bio_views') || 1428;
+                showAlert('Bilgileri kontrol edip tekrar deneyin.', 'error');
 
-        views = parseInt(views) + 1;
+                return;
 
-        localStorage.setItem('pc_bio_views', views);
+            }
 
-        document.getElementById('viewCount').textContent = views.toLocaleString('tr-TR');
+
+
+            showAlert('Giriş başarılı, yönlendiriliyorsunuz...', 'success');
+
+            
+
+            setTimeout(() => {
+
+                // Yönlendirme linkini buraya ekle
+
+                // window.location.href = 'index.html';
+
+            }, 1200);
+
+        });
+
+
+
+        function discordLogin() {
+
+            // Discord OAuth2 linkini buraya yapıştır
+
+            window.open('https://discord.gg/projectcode', '_blank');
+
+        }
 
     </script>
 
